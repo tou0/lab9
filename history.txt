@@ -1,0 +1,26 @@
+gh repo create lab9 --public
+git clone https://github.com/tou0/lab9.git
+cd lab9
+nano validate-data.sh
+chmod +x validate-data.sh
+bash validate-data.sh "pearse mccarthy" "0831122334"
+bash validate-data.sh "pearse mccarthy" "08311223344"
+bash validate-data.sh "pearseT mccarthy" "0831122334"
+mkdir -p .github/workflows
+nano .github/workflows/basictests.yml
+git add .
+git commit -m "v1: add validate-data.sh and basictests.yml"
+git push -u origin main
+git checkout -b test
+sed -i 's/-gt 15/-gt 20/' validate-data.sh
+git add validate-data.sh
+git commit -m "max name 20"
+git push -u origin test
+nano .github/workflows/basictests.yml
+git add .github/workflows/basictests.yml
+git commit -m "fix workflow to run on main and test branches with max name 20"
+git push origin test
+history > history.txt
+git add history.txt
+git commit -m "add lab9 history.txt"
+git push origin test
